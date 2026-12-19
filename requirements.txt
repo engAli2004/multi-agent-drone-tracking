@@ -1,5 +1,4 @@
-rclpy
-cv_bridge
+# rclpy and cv_bridge come from ROS 2 Humble (apt), not pip.
 opencv-python==4.8.0.74
 numpy==1.26.4
 ultralytics

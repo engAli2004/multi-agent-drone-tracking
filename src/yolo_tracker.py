@@ -78,14 +78,14 @@ class VisualServoNode(Node):
                 vx = max(min(vx, 2.5), -2.5)
                 vy = max(min(vy, 2.5), -2.5)
                 
-                self.get_logger().info(f'Hunting Target | Pitch(Vx): {vx:.2f} m/s, Roll(Vy): {vy:.2f} m/s')
+                self.get_logger().info(f'Tracking target | Vx: {vx:.2f} m/s, Vy: {vy:.2f} m/s')
             else:
                 self.get_logger().info('Target Lost. Hovering and scanning...')
 
-            # 4. Stream commands to PX4 at 30Hz to keep the Offboard link alive
+            # 4. Send one setpoint per processed frame; PX4 needs a steady stream to stay in Offboard mode
             self.send_velocity_cmd(vx, vy)
 
-            cv2.imshow("Drone HUD - Autonomous Hunter", cv_image)
+            cv2.imshow("Drone HUD - Target Tracking", cv_image)
             cv2.waitKey(1)
             
         except Exception as e:
