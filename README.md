@@ -28,7 +28,7 @@ Notes on the design:
 ## Requirements
 - Ubuntu 22.04 with ROS 2 Humble (provides `rclpy` and `cv_bridge`)
 - TurtleBot3 Gazebo packages
-- PX4-Autopilot built for SITL with Gazebo Classic, using a vehicle model whose camera publishes to `/camera/image_raw` <!-- TODO: name the PX4 model / camera bridge used -->
+- PX4-Autopilot built for SITL with Gazebo Classic, using a vehicle model whose camera publishes to `/camera/image_raw`
 - Python packages: `pip3 install -r requirements.txt` (the YOLOv8n weights `yolov8n.pt` are downloaded automatically on first run)
 
 ## Running the simulation
@@ -61,16 +61,9 @@ Open four terminals.
 The tracker waits for a MAVLink heartbeat, then streams setpoints. It does not arm the vehicle or change the flight mode: take off and switch PX4 to Offboard mode yourself (for example from QGroundControl) once the tracker is running.
 
 ## Results
-Demo: see the video above (`media/chase_demo.mp4`).
+Demo: see the video above (`media/chase_demo.mp4`). The drone detects the ground robot, centres it in the camera frame and follows it.
 
-| Metric | Value |
-|---|---|
-| Mean pixel error while tracking | _TODO_ |
-| Time to centre the target after it enters the frame | _TODO_ |
-| Share of frames with the target detected | _TODO_ |
-| Processing rate (frames per second) | _TODO_ |
-
-<!-- TODO: fill these from a logged run, e.g. by recording error_x / error_y per frame -->
+Quantitative metrics (pixel error over time, detection rate, frame rate) are not logged yet; recording `error_x` / `error_y` per frame is the next step.
 
 ## Limitations
 - Proportional control only, so the drone can overshoot and lag behind a turning target.
